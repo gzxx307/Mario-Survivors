@@ -1,112 +1,109 @@
-# “马里奥”幸存者
+# "Mario" Survivors
 
-[](https://www.python.org/) [](https://www.pygame.org/)
 ![SuperMarioSurvivor.png](SuperMarioSurvivor.png)
 
-这是一个将 **《超级马里奥》** 的第一关与 **《吸血鬼幸存者》** 的roguelike生存玩法深度融合的改编项目。忘记线性闯关，你需要在一波波蜂拥而至的敌人中生存下来，通过升级获取强大武器和增益，坚持到最后一刻！
+中文版本 : [README(简体中文)](README.zh-CN.md)
 
-该项目由原版超级马里奥游戏的第一关为基础，以游戏《吸血鬼幸存者》为灵感改编而成。将核心玩法由原本的线性关卡改为肉鸽生存类游戏模式，如同《吸血鬼幸存者》一样，玩家需要在海量怪物的威胁下，不断击杀怪物，升级以解锁更强力的武器，直到倒计时结束。
+This is a fan adaptation that deeply fuses the first level of Super Mario with the roguelike survival gameplay of Vampire Survivors. Forget linear platforming — you must survive waves of relentless enemies, level up to unlock powerful weapons and buffs, and hold out until the timer runs out!
 
-## 对原游戏的修改
+The project is based on the original Super Mario Level 1 and is inspired by Vampire Survivors. The core gameplay is changed from linear level progression to a roguelike survival mode: like Vampire Survivors, players face huge numbers of enemies, kill to gain experience, unlock or improve weapons, and try to survive until the countdown ends.
 
-在原版超级马里奥游戏中，玩家只能通过踩上怪物头顶以及推动乌龟壳的方式击杀敌人。为了实现吸血鬼幸存者中大范围割草的爽快感，以及难度曲线的控制，我们对游戏进行了大量修改：
+## Changes from the original game
 
-### 新增武器
+In the original Super Mario, players mainly defeat enemies by stomping them or by kicking turtle shells. To achieve the satisfying large-area "clear" feeling from Vampire Survivors and to better control difficulty, we made extensive changes:
 
-我们添加了全新的武器系统，目前实现了三种武器，每种武器均拥有可调节的参数，无论是在源代码中修改或在游戏时通过额外的buff修改。
+### New weapons
 
-1. 自动火球：每隔一段时间向左右两侧各发射一个火球，击败第一个碰到的敌人并销毁。
+A new weapon system was added. Three weapons are implemented so far, and every weapon has adjustable parameters — you can change them in the source code or modify them at runtime via buffs.
 
-2. 追踪火球：每隔一段时间产生一个追踪最近敌人的火球（使用星星的帧的贴图代替），并在碰到敌人时触发一次范围爆炸。
+1. Auto Fireball: Periodically fires one fireball to the left and one to the right. The fireball destroys the first enemy it hits and then disappears.
 
-3. 抛物线粒子（圣水/泉水）每隔一段时间向斜上方发射两个粒子，我们为这个粒子添加了重力，使其能够像抛物线一样下落，从而攻击到y轴不同的位置的敌人。
+2. Homing Fireball: Periodically spawns a fireball that tracks the nearest enemy (uses the star-frame sprite). On contact it triggers an area explosion.
 
-### 新增buff系统
+3. Parabolic Particles (Holy Water / Fountain): Periodically launches two particles diagonally upward. These particles are affected by gravity and fall in a parabolic arc, so they can hit enemies at different Y positions.
 
-针对新添加的武器，我们添加了buff系统，玩家每次升级都会在所有buff中随机抽取三个，玩家可以选择增加角色本身的属性，也可以为武器进行加强。
-1. 武器相关：各种武器都可以增加发射物、缩短发射间隔（cooldown）、增大范围等。
-2. 角色相关：玩家可以选择增加复活次数降低容错，提升跳跃高度和移动速度增加机动性，如果没有想要的效果，也可以选择增加经验获取速度来更快升级。
+### New buff system
 
-### 对游戏内容的修改
+We added a buff system to enhance the new weapons. Each time the player levels up they are presented with three random buffs to choose from. Buffs can strengthen the player character or the weapons.
 
-为了将现有的马里奥游戏内容修改为符合吸血鬼幸存者游戏的性质，我们修改了原游戏的一系列内容。
+1. Weapon-related: Increase projectile count, shorten cooldown, increase range, etc.
+2. Character-related: Increase number of revives (tolerance), improve jump height and movement speed for more mobility, or increase XP gain rate to level up faster.
 
-1. 取消变大蘑菇：我们取消了吃下蘑菇会变大的效果，而是将蘑菇改为为马里奥提供经验值。玩家可以通过蘑菇快速进行升级。
-2. 大幅提高倒计时：原游戏的倒计时目的是需要玩家更快通关，而类吸血鬼幸存者需要的是生存时间，因此我们将倒计时大幅增加，并且玩家可以随时前往城堡结束游戏。
+### Changes to game content
 
-### 对游戏机制的重构
+To make the original Mario content fit the Vampire Survivors-style gameplay, we modified several things:
 
-将马里奥闯关游戏改为类吸血鬼幸存者游戏，意味着游戏方向不再是线性的，原本的许多限制也将适用于全新的游戏框架。为此，加入了一些现代游戏的特性以使其更加符合肉鸽类游戏模式。
+1. Mushrooms no longer make Mario grow. Instead, mushrooms give experience points. Players can use mushrooms to level up quickly.
+2. The level timer was greatly increased. The original timer was meant to push players to finish levels quickly, but a Vampire Survivors–style game values survival time. Players may also end the run early by going to the castle.
 
-1. 加入二段跳：原版的怪物数量较少，使用一次跳跃击杀需要击杀的怪物也是需要考虑的地方，但是现在怪物数量极大，如果完全依赖一次跳跃则可能会导致踩出一片空地，马里奥落地，旁边的怪物紧接着走过来的情况。另外，也避免了玩家掉入某些无法跳出来的地方导致软卡死。
-2. 解除摄像机视角限制：原版马里奥中摄像机只能向右走移动，导致马里奥无法走回头路，为此我修改摄像机部分的代码，使其能够向左移动。同时添加死区，来更好的控制摄像机的移动：当马里奥位置在较为屏幕中心时摄像机不动，快要走出屏幕时摄像机跟随马里奥移动。这样可以更好的提升玩家体验。
-3. 敌人随机刷新机制：原版的线性游戏流程将敌人设定为在马里奥的x轴到达一定值时生成，而在添加了上述摄像机视角限制解除后，导致敌人在刷新后就永久减少了。对此，我们为敌人的刷新机制进行了重新设计——波次生成。
-                  具体的怪物生成逻辑为：在每隔一定帧数后，选择生成敌人类型，然后进行生成尝试，成功则生成一定数量的敌人，随机化敌人的生成位置，对敌人生成位置进行判定，若在马里奥附近或者非生成区域则取消生成该敌人。
+### Mechanic refactor
 
-### 简易作弊面板
+Converting the linear Mario platformer into a Vampire Survivors–style game means the game is no longer strictly linear and many original constraints no longer apply. We added some modern features to make the game fit roguelike survival design:
 
-为了方便开发者调试以及为游玩者提供一些权限，我们提供了一个简单的作弊功能。在作弊面板中，你可以将自己设置为无敌状态、增加跳跃高度、启用飞行、直接升级等操作。当然，你也可以在源代码中选择在游戏运行时是否启用作弊功能。
+1. Double jump: With many more enemies, relying on a single jump can produce dangerous empty space beneath Mario. Double jump prevents soft-locks and reduces frustration.
+2. Camera freedom: The original Mario camera only scrolled to the right, preventing backtracking. I modified the camera so it can move left and right and added a deadzone: the camera stays still while Mario is near screen center and follows when Mario approaches the edge. This improves player experience.
+3. Enemy spawning waves: The original linear spawning depended on Mario’s X position, which reduces active enemies as Mario moves. I redesigned enemy spawning into waves. Every certain number of frames, the game selects enemy types and attempts to spawn them; if spawn succeeds, it spawns a randomized count and position. Spawn positions are validated and canceled if they are too close to Mario or in forbidden areas.
 
-## 如何使用
+### Simple cheat panel
 
-### 准备工作
+For development convenience and to provide some options for players, there is a simple cheat system. Through the cheat panel you can enable invincibility, increase jump height, enable flight, level up immediately, etc. Whether the cheat features are available at runtime is configurable in source.
 
-你可以克隆该仓库，也可以直接下载压缩包或者fork到自己的仓库中。
+## How to use
 
-克隆仓库：
+### Preparation
 
+You may clone this repository, download a ZIP, or fork it.
+
+Clone the repository:
+```bash
+git clone https://github.com/gzxx307/Mario-Survivors.git
 ```
-git clone https://github.com/justinmeister/Mario-Level-1.git
-```
 
-在使用前，建议python版本为3.8或更高版本，并确保python环境中已下载并使用pygame包。
+Recommended Python: 3.8 or higher. Make sure pygame is installed in your Python environment.
 
-下载pygame：
-
-```
+Install pygame:
+```bash
 pip install pygame
 ```
 
-或直接安装依赖：
-
-```
+Or install all dependencies:
+```bash
 pip install -r requirements.txt
 ```
 
-### 运行项目
+### Run the project
 
-要运行整个项目，只需要运行mario_level_1.py即可
+Run the main script:
+```bash
+python mario_level_1.py
+```
 
-你可以非常方便地修改各种数值和参数，这些参数均在config.py中定义，包括马里奥的初始生命数、速度、以及敌人生成和武器系统的一系列参数。例如如果你认为敌人太多，你可以修改与敌人生成器有关的参数，降低生成概率与生成个数，提高生成尝试的间隔等。
+You can easily tweak many values and parameters: most parameters are defined in config.py (Mario's initial lives, speed, enemy spawn settings, weapon system parameters, etc.). If you find enemies too numerous, modify the enemy spawner settings to reduce spawn probability, reduce spawn amounts, or increase spawn interval. constants.py also contains many project settings — changing it carelessly may cause unexpected behavior.
 
-另外，constants.py中也配置了项目所需的一系列内容，但随意更改该文件中的内容可能导致预期之外的后果。
+### Controls
 
-### 操作说明
+| Action         | Key   | Description                 |
+|----------------|-------|-----------------------------|
+| Movement       | A / D | Move left / Move right      |
+|                | W     | Jump (supports double jump) |
+| Game control   | ESC   | Pause                       |
+|                | F12   | Screenshot                  |
+| Buff selection | A / D | Cycle options               |
+|                | S     | Confirm selection           |
+| Cheats         | P     | Toggle cheat panel (GUI)    |
+|                | I     | Toggle invincibility        |
+|                | J     | Toggle super jump           |
+|                | F     | Toggle flight               |
+|                | L     | Instantly gain one level    |
 
-| 操作类别       | 按键    | 功能说明           |
-|------------|-------|----------------|
-| **移动**     | A / D | 向左 / 向右移动      |
-|            | W     | 跳跃（支持二段跳）      |
-| **游戏控制**   | ESC   | 暂停游戏           |
-|            | F12   | 截图             |
-| **Buff选择** | A / D | 切换选项           |
-|            | S     | 确认选择           |
-| **作弊功能**   | P     | 打开/关闭作弊面板（GUI） |
-|            | I     | 开关无敌模式         |
-|            | J     | 开关超级跳          |
-|            | F     | 开关飞行模式         |
-|            | L     | 立即提升一个等级       |
+All non-movement actions can also be performed by mouse click where applicable. The cheat panel is only accessible through a GUI — even if cheats are enabled, you can still use the keyboard shortcuts, but press P to open the GUI cheat panel. Before playing, ensure your keyboard/input method is set to English to avoid key detection issues.
 
-当然，除了移动相关的操作都可以通过鼠标点击进行。其中作弊面板仅提供图形化操作，这意味着如果你在运行项目时打开了作弊功能，尽管作弊面板未打开，你仍可以通过键盘按键控制作弊选项，但这也意味着你需要按下P键才能重新使用图形化作弊面板。
+## Acknowledgements
 
-在进行操作之前，还请确保你的输入法为英文输入法。
+Original project author: justinarmstrong
 
-## 致谢
+Original project repository: https://github.com/justinmeister/Mario-Level-1
 
-原项目作者：justinarmstrong
+This project still has many shortcomings, and many features are not fully implemented or polished. There may be bugs. If I have time in the future I may continue to develop this project — contributions, feedback, and improvements are welcome.
 
-原项目仓库链接：https://github.com/justinmeister/Mario-Level-1
-
-目前该项目仍有许多不足的地方，许多功能仍未实现与完善，以及可能存在很多bug，未来该项目可能会不断推进（如果我有时间的话），也欢迎各位大佬进行评价和改进。
-
-最后，祝玩的开心，开发顺利。如果你认为该项目为你带来了价值，那不妨点点免费的⭐star，这对一个学生来说无疑是莫大的鼓励。
+If you enjoyed this project or found it useful, please consider leaving a ⭐ star — it means a lot to a student-developer.
